@@ -1,3 +1,4 @@
+import type { User } from "@prisma/client";
 import { hash } from "bcryptjs";
 import type { UsersRepository } from "@/repositories/users-repository.js";
 import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
@@ -8,10 +9,18 @@ interface registerUseCaseRequest {
   password: string;
 }
 
+interface registerUseCaseResponse {
+  user: User;
+}
+
 export class RegisterUseCase {
   constructor(private usersRepository: UsersRepository) {}
 
-  async execute({ name, email, password }: registerUseCaseRequest) {
+  async execute({
+    name,
+    email,
+    password,
+  }: registerUseCaseRequest): Promise<registerUseCaseResponse> {
     const password_hash = await hash(password, 6);
 
     const userWithSameEmail = await this.usersRepository.findByEmail(email);
@@ -20,10 +29,14 @@ export class RegisterUseCase {
       throw new EmailAlreadyExistsError();
     }
 
-    await this.usersRepository.create({
+    const user = await this.usersRepository.create({
       name,
       email,
       password_hash,
     });
+
+    return {
+      user,
+    };
   }
 }
