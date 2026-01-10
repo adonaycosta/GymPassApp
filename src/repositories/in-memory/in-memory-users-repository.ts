@@ -4,6 +4,16 @@ import type { UsersRepository } from "../users-repository.js";
 export class InMemoryUsersRepository implements UsersRepository {
   public items: User[] = [];
 
+  async findById(userId: string) {
+    const user = this.items.find((item) => item.id === userId);
+
+    if (!user) {
+      return null;
+    }
+
+    return user;
+  }
+
   async create(data: Prisma.UserCreateInput) {
     const user = {
       id: "1",
