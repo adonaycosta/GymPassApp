@@ -1,7 +1,5 @@
 import type { Gym } from "@prisma/client";
-import { hash } from "bcryptjs";
 import type { GymsRepository } from "@/repositories/gyms-repository.js";
-import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
 
 interface CreateGymUseCaseRequest {
   name: string;
