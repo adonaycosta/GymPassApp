@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { verifyJWT } from "@/http/middlewares/verify-jwt-.js";
+import { VerifyUserRole } from "@/http/middlewares/verify-user-role.js";
 import { create } from "./create.js";
 import { searchNearby } from "./nearby.js";
 import { search } from "./search.js";
@@ -10,5 +11,5 @@ export async function gymsRoutes(app: FastifyInstance) {
   app.get("/gyms/search", search);
   app.get("/gyms/nearby", searchNearby);
 
-  app.post("/gyms", create);
+  app.post("/gyms", { onRequest: [VerifyUserRole("ADMIN")] }, create);
 }
