@@ -17,4 +17,5 @@ jobs:
           node-version: 22
           cache: 'pnpm'
       - run: pnpm install
+      - run: pnpm prisma generate
       - run: pnpm test
