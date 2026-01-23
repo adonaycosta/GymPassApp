@@ -18,7 +18,8 @@
 				"noGlobalIsNan": "off"
 			},
 			"style": {
-				"noNonNullAssertion": "off"
+				"noNonNullAssertion": "off",
+				"useConst": "off"
 			},
 			"complexity": {
 				"useLiteralKeys": "off"
